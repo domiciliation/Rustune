@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-get-client-id"
+description = "Enables the get_client_id command without any pre-configured scope."
+commands.allow = ["get_client_id"]
+
+[[permission]]
+identifier = "deny-get-client-id"
+description = "Denies the get_client_id command without any pre-configured scope."
+commands.deny = ["get_client_id"]

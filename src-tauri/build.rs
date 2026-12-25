@@ -1,0 +1,34 @@
+fn main() {
+    tauri_build::try_build(tauri_build::Attributes::new().app_manifest(
+        tauri_build::AppManifest::new().commands(&[
+            "get_client_id",
+            "set_client_id",
+            "restore_session",
+            "setup_spotify_app",
+            "login",
+            "logout",
+            "access_token",
+            "api_get",
+            "api_send",
+            "set_level",
+            "set_presence",
+            "presence_status",
+            "audio_info",
+            "audio_apply",
+            "open_audio_tool",
+            "music_dir",
+            "pick_folder",
+            "scan_music",
+            "lyrics",
+            "set_background",
+            "get_autostart",
+            "set_autostart",
+            "set_tray_title",
+            "open_url",
+            "catalog_get",
+            "setup_youtube",
+            "read_clipboard",
+        ]),
+    ))
+    .expect("tauri build");
+}

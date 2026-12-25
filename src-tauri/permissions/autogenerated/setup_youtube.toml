@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-setup-youtube"
+description = "Enables the setup_youtube command without any pre-configured scope."
+commands.allow = ["setup_youtube"]
+
+[[permission]]
+identifier = "deny-setup-youtube"
+description = "Denies the setup_youtube command without any pre-configured scope."
+commands.deny = ["setup_youtube"]
