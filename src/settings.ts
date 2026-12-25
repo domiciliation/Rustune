@@ -19,7 +19,7 @@ export type Viz = { on: boolean; style: "bars" | "waves" };
 export type CoverBg = { on: boolean; level: number };
 export type Discord = { show: boolean; app: string; photo: boolean; time: boolean; buttons: boolean };
 export const DISCORD_APP = "1586075231343083613";
-export type Settings = { discord: Discord; clipLoop: boolean; pageWash: boolean; coverAccent: boolean; coverBg: CoverBg; tr: "none" | "soft" | "vivid"; viz: Viz; theme: Theme; fade: Fade; home: string[]; compact: boolean; glass: boolean; zoom: number; lyr: Lyr; miniTop: boolean; look: number; animations: boolean; tray: boolean; fire: boolean; accent: string; panel: "now" | "queue" | "none"; bar: Bar; bg: Bg; mixer: Mixer };
+export type Settings = { autoUpdate: boolean; discord: Discord; clipLoop: boolean; pageWash: boolean; coverAccent: boolean; coverBg: CoverBg; tr: "none" | "soft" | "vivid"; viz: Viz; theme: Theme; fade: Fade; home: string[]; compact: boolean; glass: boolean; zoom: number; lyr: Lyr; miniTop: boolean; look: number; animations: boolean; tray: boolean; fire: boolean; accent: string; panel: "now" | "queue" | "none"; bar: Bar; bg: Bg; mixer: Mixer };
 export const BAR_HIDEABLE: Record<string, string> = { shuffle: "Lecture aléatoire", repeat: "Répétition", like: "Bouton favori", times: "Durées de la barre de progression" };
 
 export const FLAT: Omit<Mixer, "enabled" | "device" | "auto"> = { volume: 0, bands: Array(10).fill(0), bass: 0, bassFreq: 100, treble: 0, balance: 0, width: 1 };
@@ -45,7 +45,7 @@ function load(): Settings {
   }
   const bar: Bar = { order: ["lyrics", "panel", "queue", "volume", "mini", "full"], hidden: [], slider: "fine", ...s.bar };
   for (const k of Object.keys(BAR_ITEMS) as BarItem[]) if (!bar.order.includes(k)) bar.order.push(k);
-  return { clipLoop: true, pageWash: s.theme === "spotify", coverAccent: false, tr: "soft", animations: true, tray: true, theme: "apple", home: [], compact: false, glass: true, zoom: 100, miniTop: true, fire: false, accent: "Rouge", panel: s.theme === "spotify" ? "now" : "none", ...s, look: 3, bar, bg: { on: false, dim: 55, blur: 0, ...s.bg }, discord: { show: true, app: "", photo: true, time: true, buttons: true, ...s.discord }, coverBg: { on: false, level: 60, ...s.coverBg }, viz: { on: false, style: "bars", ...s.viz }, lyr: { size: "normale", blur: true, ...s.lyr }, fade: { on: false, sec: 6, fadeIn: true, curve: "douce", pause: true, max: 100, ...s.fade }, mixer: { enabled: false, device: "", auto: true, ...FLAT, ...s.mixer } };
+  return { autoUpdate: true, clipLoop: true, pageWash: s.theme === "spotify", coverAccent: false, tr: "soft", animations: true, tray: true, theme: "apple", home: [], compact: false, glass: true, zoom: 100, miniTop: true, fire: false, accent: "Rouge", panel: s.theme === "spotify" ? "now" : "none", ...s, look: 3, bar, bg: { on: false, dim: 55, blur: 0, ...s.bg }, discord: { show: true, app: "", photo: true, time: true, buttons: true, ...s.discord }, coverBg: { on: false, level: 60, ...s.coverBg }, viz: { on: false, style: "bars", ...s.viz }, lyr: { size: "normale", blur: true, ...s.lyr }, fade: { on: false, sec: 6, fadeIn: true, curve: "douce", pause: true, max: 100, ...s.fade }, mixer: { enabled: false, device: "", auto: true, ...FLAT, ...s.mixer } };
 }
 let state = load();
 const subs = new Set<() => void>();

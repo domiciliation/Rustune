@@ -53,6 +53,7 @@ input { font: inherit; color: inherit; user-select: text; }
 
 .main { grid-area: 2 / 2; position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; container-type: inline-size; }
 .view { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; } .view::-webkit-scrollbar { display: none; }
+.banner.update { background: #1f7a3d; color: #fff; cursor: pointer; } .banner.update:disabled { opacity: .8; cursor: progress; }
 .banner { background: var(--accent); color: var(--ink); margin: 0 28px 8px; padding: 9px 14px; border-radius: 10px; text-align: left; font-weight: 500; }
 
 .page { min-height: 100%; position: relative; } .page.home { isolation: isolate; }

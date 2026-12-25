@@ -45,6 +45,8 @@
     "allow-set-background",
     "allow-get-autostart",
     "allow-set-autostart",
-    "allow-set-tray-title"
+    "allow-set-tray-title",
+    "allow-check-update",
+    "allow-install-update"
   ]
 }

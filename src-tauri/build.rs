@@ -28,6 +28,8 @@ fn main() {
             "catalog_get",
             "setup_youtube",
             "read_clipboard",
+            "check_update",
+            "install_update",
         ]),
     ))
     .expect("tauri build");

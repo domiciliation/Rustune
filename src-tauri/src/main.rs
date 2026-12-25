@@ -5,6 +5,7 @@ mod discord;
 mod local;
 mod session;
 mod tray;
+mod update;
 
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD, Engine};
 use rand::{distributions::Alphanumeric, Rng};
@@ -637,6 +638,7 @@ fn main() {
         .setup(|app| {
             let dir = app.path().app_config_dir().map_err(|e| e.to_string())?;
             std::fs::create_dir_all(dir.join("cache")).ok();
+            update::cleanup();
             session::start(dir.clone());
             for f in std::fs::read_dir(dir.join("cache")).into_iter().flatten().flatten() {
                 let old = f.metadata().and_then(|m| m.modified()).ok().and_then(|t| t.elapsed().ok());
@@ -706,7 +708,9 @@ fn main() {
             tray::set_background,
             tray::get_autostart,
             tray::set_autostart,
-            tray::set_tray_title
+            tray::set_tray_title,
+            update::check_update,
+            update::install_update
         ])
         .run(tauri::generate_context!())
         .expect("erreur au lancement de Rustune");

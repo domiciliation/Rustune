@@ -16,6 +16,7 @@ import { useYtKey, ytKey } from "./yt";
 import { setFree, setYtOnly, ytOnly } from "./catalog";
 import { useDiscord } from "./discord";
 import { SpotPanel } from "./NowSpot";
+import { installUpdate, startUpdates, useUpdate } from "./update";
 import { MenuLayer, openDialog } from "./Menu";
 import { enterMini, leaveMini, MiniPlayer } from "./Mini";
 import { setTheme, useSpot, restoreMixer, useSettings } from "./settings";
@@ -269,6 +270,8 @@ function Shell() {
   const [side, setSideRaw] = useState(localStorage.getItem("side") !== "0");
   const setSide = useCallback((v: boolean) => { localStorage.setItem("side", v ? "1" : "0"); setSideRaw(v); }, []);
   const error = usePlayer((s) => s.error);
+  const upd = useUpdate();
+  useEffect(startUpdates, []);
   const key = useYtKey();
   const blocked = usePlayer((s) => s.blocked) && !key;
   const needKey = usePlayer((s) => s.needKey);
@@ -393,6 +396,7 @@ function Shell() {
         </>}
         <main className="main">
           {error && !/not registered|Authentification/i.test(error) && <button className="banner" title="Fermer" onClick={P.clearError}>{niceError(error)}</button>}
+          {upd.update && <button className="banner update" disabled={upd.busy} onClick={installUpdate}>{upd.busy ? "Mise à jour en cours, Rustune va redémarrer…" : `Rustune ${upd.update.version} est disponible. Clique ici pour l'installer et redémarrer.`}</button>}
           <div className="view" ref={scroller}>
             <Scroller.Provider value={scroller}>
               <div className="enter" key={JSON.stringify(route)}>

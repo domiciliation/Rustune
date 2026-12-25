@@ -9,6 +9,8 @@ import { useYtSetup } from "./YtLink";
 import { setYtKey, setYtOn, useYtKey, ytOn } from "./yt";
 import { DISCORD_APP, setDiscord, ACCENTS, BAR_HIDEABLE, BAR_ITEMS, FLAT, FREQS, accentOf, bgImage, chooseBackground, clearBackground, headroom, POINTS, PRESETS, response, setBar, setBg, setCoverBg, setViz, setFading, setTheme, HOME, setMixer, setSettings, useSettings, type BarItem, type Mixer } from "./settings";
 import { useRef } from "react";
+import { getVersion } from "@tauri-apps/api/app";
+import { checkUpdate, installUpdate, useUpdate } from "./update";
 import { qc } from "./api";
 import { forgetLiked } from "./data";
 import { Icon } from "./components";
@@ -104,6 +106,8 @@ export function SettingsView() {
   const s = useSettings();
   const m = s.mixer;
   const sleep = P.usePlayer((x) => x.sleep);
+  const upd = useUpdate();
+  const ver = useQuery({ queryKey: ["version"], queryFn: () => getVersion().catch(() => ""), staleTime: Infinity });
   const auto = useQuery({ queryKey: ["autostart"], queryFn: () => invoke<boolean>("get_autostart"), staleTime: 0 });
   const info = useQuery({ queryKey: ["audio-info"], queryFn: () => invoke<{ installed: boolean; devices: { id: string; name: string; apo: boolean; default: boolean }[] }>("audio_info"), staleTime: 0, refetchOnWindowFocus: true });
   const devices = info.data?.devices ?? [];
@@ -170,6 +174,9 @@ export function SettingsView() {
             Fermer la fenêtre laisse la musique tourner. Clique sur l'icône près de l'horloge pour revenir, ou clic droit puis « Quitter ».
           </Switch>
           <Switch on={!!auto.data} onChange={(on) => invoke("set_autostart", { on }).catch((e) => P.set({ error: String(e) })).finally(() => auto.refetch())} title="Lancer avec Windows">Rustune s'ouvre au démarrage du PC.</Switch>
+          <Switch on={s.autoUpdate} onChange={(autoUpdate) => setSettings({ autoUpdate })} title="Mises à jour automatiques">Rustune cherche une nouvelle version au lancement, puis te propose de l'installer en un clic.</Switch>
+          <div className="opt"><span className="meta"><b>Version</b><small>{upd.checked && !upd.update ? "Tu as la dernière version." : upd.update ? `La version ${upd.update.version} est disponible.` : "Rustune " + (ver.data ?? "")}</small></span>
+            {upd.update ? <button className="pill" disabled={upd.busy} onClick={installUpdate}>Installer</button> : <button className="pill" disabled={upd.busy} onClick={() => checkUpdate(true)}>Vérifier</button>}</div>
           <Switch on={s.miniTop} onChange={(miniTop) => setSettings({ miniTop })} title="Mini-lecteur au premier plan">Il reste visible par-dessus les autres fenêtres.</Switch>
           </div>
         </section>
